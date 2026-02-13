@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff4e8a, #ff9eb5);
+    text-align: center;
+    color: white;
+}
+
+.container {
+    position: relative;
+    top: 10vh;
+    padding: 20px;
+}
+
+h1 { font-size: 40px; }
+h2 { font-size: 25px; margin-bottom: 20px; }
+p { font-size: 18px; line-height: 1.6; text-align: right; margin: 10px auto; max-width: 700px; }
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes { background-color: white; color: #ff4e8a; }
+#no { background-color: #ff2e63; color: white; position: absolute; }
+
+button:hover { transform: scale(1.1); }
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+video {
+    width: 80%;
+    max-width: 500px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>هتكوني الفالانتاين بتاعتي؟ ❤️</h1>
+    <h2>من أول يوم اتكلمنا: 18/11/2026 💖</h2>
+
+    <button id="yes" onclick="yesClick()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 😅</button>
+
+    <!-- الفيديو -->
+    <video autoplay loop muted>
+        <source src="YOUR_VIDEO_LINK.mp4" type="video/mp4">
+        متصفحك لا يدعم عرض الفيديو 😢
+    </video>
+
+    <!-- الرسالة -->
+    <p>
+    لأن أي بداية هتبقى أقل من إحساسي ناحيتك.<br>
+    الكلام قدامي كتير، بس لما بتيجي سيرتك بحس إن الحروف بتتكسف توصفك.<br>
+    إنتِ مش حد عدى في حياتي وخلاص… إنتِ نقطة التحول اللي خلتني أؤمن إن القلب ممكن يختار مرة واحدة بس، ويثبت.<br>
+    من يوم ما دخلتي حياتي وأنا بقيت بشوف الدنيا بنظرة مختلفة، بقيت بدور على وجودك في كل حاجة حواليا، وبقيت أستنى رسالتك كأنها خبر حلو مستنيه من زمان.<br>
+    أنا مش بكتبلك عشان مناسبة… أنا بكتبلك عشان قلبي مليان بيكِ لدرجة لو مسكتش شوية هينفجر كلام.<br>
+    النهارده عيد حب بالنسبة للناس… لكن بالنسبة لي هو تذكير قد إيه أنا محظوظ إنك في حياتي…<br>
+    لو كان للحب وطن… فإنتِ وطني، ولو كان للعمر أمان… فإنتِ أماني.<br>
+    أنا بحبك… ومهما الدنيا اتغيرت، إنتِ الحاجة الوحيدة اللي قلبي عمره ما هيغير رأيه فيها. ❤️💘
+    </p>
+</div>
+
+<script>
+function yesClick() {
+    document.body.innerHTML = `
+        <div style="margin-top:30vh; text-align:center;">
+            <h1>كنت عارف 😎❤️</h1>
+            <h2>أحلى قرار في حياتك 💕</h2>
+        </div>
+    `;
+}
+
+function moveNo() {
+    let button = document.getElementById("no");
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+// Create floating hearts
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 6000);
+}, 300);
+</script>
+
+</body>
+</html>
